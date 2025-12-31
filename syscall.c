@@ -103,6 +103,8 @@ extern int sys_unlink(void);
 extern int sys_wait(void);
 extern int sys_write(void);
 extern int sys_uptime(void);
+extern int sys_hello_number(void);	//#1-2(3) 시스템 콜 디스패처에 새로운 호출 등록
+extern int sys_get_procinfo(void);	//#1-3
 
 static int (*syscalls[])(void) = {
 [SYS_fork]    sys_fork,
@@ -126,6 +128,8 @@ static int (*syscalls[])(void) = {
 [SYS_link]    sys_link,
 [SYS_mkdir]   sys_mkdir,
 [SYS_close]   sys_close,
+[SYS_hello_number]	sys_hello_number,	//#1-2(3) 시스템 콜 번호를 받으면 함수 호출하도록 연결됨:
+[SYS_get_procinfo]	sys_get_procinfo,	//#1-3    커널이 트랩을 통해 시스템 콜 받으면 함수 호출하도록 연결
 };
 
 void
